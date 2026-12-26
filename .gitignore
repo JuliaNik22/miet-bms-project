@@ -1,0 +1,15 @@
+# OS / Explorer
+Thumbs.db
+ehthumbs.db
+Desktop.ini
+.DS_Store
+
+# Editors / IDE
+.vscode/
+.idea/
+*.swp
+*~
+
+# Local logs / temp
+*.log
+tmp/

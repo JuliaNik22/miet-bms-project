@@ -37,6 +37,50 @@
     }
   });
 
+  /* ---------- Мобильное меню ---------- */
+
+  var layout = document.querySelector('.layout');
+  var menuToggle = document.querySelector('.menu_toggle');
+  if (layout && menuToggle) {
+    var nav = document.getElementById('site-nav') || layout.querySelector('.nav-card');
+
+    var setMenuOpen = function (open) {
+      layout.classList.toggle('nav-open', open);
+      menuToggle.setAttribute('aria-expanded', String(open));
+      menuToggle.setAttribute('aria-label', open ? 'Закрыть меню' : 'Открыть меню');
+    };
+
+    menuToggle.addEventListener('click', function () {
+      setMenuOpen(!layout.classList.contains('nav-open'));
+    });
+
+    if (nav) {
+      nav.addEventListener('click', function (event) {
+        var link = event.target && event.target.closest ? event.target.closest('a') : null;
+        if (link) setMenuOpen(false);
+      });
+    }
+
+    document.addEventListener('keydown', function (event) {
+      if (event.key === 'Escape' && layout.classList.contains('nav-open')) {
+        setMenuOpen(false);
+        menuToggle.focus();
+      }
+    });
+
+    if (window.matchMedia) {
+      var mobileQuery = window.matchMedia('(max-width: 760px)');
+      var handleViewport = function (event) {
+        if (!event.matches) setMenuOpen(false);
+      };
+      if (mobileQuery.addEventListener) {
+        mobileQuery.addEventListener('change', handleViewport);
+      } else if (mobileQuery.addListener) {
+        mobileQuery.addListener(handleViewport);
+      }
+    }
+  }
+
   /* ---------- Робот-ассистент ---------- */
 
   var DEFAULT_PHRASES = [

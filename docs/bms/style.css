@@ -299,6 +299,153 @@ body {
   padding-top: 0;
 }
 
+/* ---------- Страница «Принцип работы» ---------- */
+.princip_media {
+  border: 2px solid var(--stroke);
+  border-radius: 8px;
+  overflow: hidden;
+  background: #06182f;
+}
+
+.princip_media .princip_anim,
+.princip_media_el {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.princip_media_el {
+  max-height: 600px;
+  object-fit: contain;
+  background: #06182f;
+}
+
+.princip_media--custom .princip_anim {
+  display: none;
+}
+
+.princip_text {
+  border: 2px solid var(--stroke);
+  border-radius: 8px;
+  padding: 32px 40px;
+  font-size: 20px;
+  line-height: 1.55;
+  color: var(--text);
+}
+
+.princip_text p + p {
+  margin-top: 16px;
+}
+
+.princip_anim .pulse-ring,
+.princip_anim .pulse-core {
+  transform-box: view-box;
+}
+
+.princip_anim .pulse-ring {
+  animation: pr-ring 2.8s ease-out infinite;
+}
+
+.princip_anim .pulse-delay {
+  animation-delay: 1.4s;
+}
+
+.princip_anim .pulse-delay-2 {
+  animation-delay: 0.9s;
+}
+
+.princip_anim .pulse-core {
+  animation: pr-core 2.8s ease-in-out infinite;
+}
+
+.princip_anim .blink {
+  animation: pr-blink 2.4s ease-in-out infinite;
+}
+
+.princip_anim .blink-2 {
+  animation-delay: 0.4s;
+}
+
+.princip_anim .blink-3 {
+  animation-delay: 0.8s;
+}
+
+.princip_anim .flow-orange,
+.princip_anim .flow-cyan,
+.princip_anim .flow-white {
+  animation: pr-flow 1.3s linear infinite;
+}
+
+.princip_anim .flow-orange {
+  stroke-dasharray: 24 26;
+}
+
+.princip_anim .flow-cyan {
+  stroke-dasharray: 18 32;
+  animation-duration: 1.6s;
+}
+
+.princip_anim .flow-white {
+  stroke-dasharray: 16 34;
+  animation-duration: 1.1s;
+}
+
+.princip_anim .scan {
+  animation: pr-scan 3.2s linear infinite;
+}
+
+@keyframes pr-ring {
+  0% {
+    transform: scale(0.55);
+    opacity: 0.9;
+  }
+  70% {
+    opacity: 0.15;
+  }
+  100% {
+    transform: scale(1.35);
+    opacity: 0;
+  }
+}
+
+@keyframes pr-core {
+  0%, 100% {
+    transform: scale(1);
+    opacity: 1;
+  }
+  50% {
+    transform: scale(0.7);
+    opacity: 0.55;
+  }
+}
+
+@keyframes pr-blink {
+  0%, 100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.25;
+  }
+}
+
+@keyframes pr-flow {
+  from {
+    stroke-dashoffset: 50;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+@keyframes pr-scan {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(68px);
+  }
+}
+
 /* ---------- Блок 3D-модели и видео ---------- */
 .model_section {
   height: 550px;
@@ -530,6 +677,11 @@ body {
   .item_text {
     font-size: 17px;
   }
+
+  .princip_text {
+    padding: 24px;
+    font-size: 18px;
+  }
 }
 
 @media (max-width: 760px) {
@@ -587,6 +739,11 @@ body {
     font-size: 16px;
   }
 
+  .princip_text {
+    padding: 20px 16px;
+    font-size: 17px;
+  }
+
   .model_section,
   .model_section--3d {
     height: 360px;
@@ -634,6 +791,30 @@ body {
 
   .mascot__bubble {
     animation: none;
+  }
+
+  .princip_anim .pulse-ring,
+  .princip_anim .pulse-core,
+  .princip_anim .blink,
+  .princip_anim .flow-orange,
+  .princip_anim .flow-cyan,
+  .princip_anim .flow-white,
+  .princip_anim .scan {
+    animation: none;
+  }
+
+  .princip_anim .pulse-ring {
+    opacity: 0.35;
+  }
+
+  .princip_anim .flow-orange,
+  .princip_anim .flow-cyan,
+  .princip_anim .flow-white {
+    stroke-dasharray: none;
+  }
+
+  .princip_anim .scan {
+    display: none;
   }
 }
 

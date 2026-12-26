@@ -11,7 +11,7 @@ const STATIC_DIR = path.join(TEMPLATE_DIR, 'static');
 const SITES_DIR = path.join(ROOT, 'sites');
 const OUT_DIR = path.join(ROOT, 'docs');
 
-const PAGE_FILES = ['index.html', 'info.html', 'constr.html', 'implantation.html', 'expluat.html'];
+const PAGE_FILES = ['index.html', 'info.html', 'constr.html', 'princip.html', 'implantation.html', 'expluat.html'];
 const RESERVED_PATHS = ['ui', 'js', 'vendor'];
 const RESERVED_FILES = ['style.css', 'site.json'];
 
@@ -172,6 +172,45 @@ function validateSite(slug, siteDir) {
     return { title, itemsHtml: cards.join('\n') };
   };
 
+  const parsePrincip = () => {
+    const section = config.princip;
+    if (!section || typeof section !== 'object' || Array.isArray(section)) {
+      fail('princip: секция не найдена');
+      return { title: '', textHtml: '', mediaHtml: '', mediaClass: '' };
+    }
+    const title = requireString(section, 'title', 'princip');
+    const text = requireString(section, 'text', 'princip');
+    const textHtml = text
+      .split(/\r?\n\s*\r?\n/)
+      .map((paragraph) => paragraph.trim())
+      .filter(Boolean)
+      .map((paragraph) => `      <p>${formatText(paragraph)}</p>`)
+      .join('\n');
+
+    let mediaHtml = '';
+    let mediaClass = '';
+    const mediaRef = typeof section.media === 'string' ? section.media.trim() : '';
+    if (mediaRef) {
+      const media = resolveAsset(section.media, 'princip.media');
+      if (media) {
+        const ext = path.posix.extname(media).toLowerCase();
+        if (ext === '.mp4' || ext === '.webm') {
+          const mime = ext === '.webm' ? 'video/webm' : 'video/mp4';
+          mediaHtml = `      <video class="princip_media_el" autoplay loop muted playsinline controls><source src="${escapeHtml(media)}" type="${mime}"></video>`;
+          mediaClass = ' princip_media--custom';
+        } else if (['.gif', '.png', '.jpg', '.jpeg', '.webp', '.avif', '.svg'].includes(ext)) {
+          const alt = optionalString(section, 'alt') || stripTags(title);
+          mediaHtml = `      <img class="princip_media_el" src="${escapeHtml(media)}" alt="${escapeHtml(alt)}">`;
+          mediaClass = ' princip_media--custom';
+        } else {
+          fail(`princip.media: поддерживаются только .mp4, .webm, .gif, .png, .jpg, .jpeg, .webp, .avif и .svg — ${media}`);
+        }
+      }
+    }
+
+    return { title, textHtml, mediaHtml, mediaClass };
+  };
+
   const parseConstr = () => {
     const section = config.constr;
     if (!section || typeof section !== 'object' || Array.isArray(section)) {
@@ -225,6 +264,7 @@ function validateSite(slug, siteDir) {
     home: parseHome(),
     info: parseCardsPage('info'),
     constr: parseConstr(),
+    princip: parsePrincip(),
     implantation: parseImplantation(),
     expluat: parseCardsPage('expluat')
   };
@@ -276,6 +316,13 @@ function renderSitePages(site, templates) {
     ...buildCommonVariables(site, pages.constr.title),
     MODEL_SRC: escapeHtml(pages.constr.model)
   }, 'constr.html');
+
+  result['princip.html'] = renderTemplate(templates['princip.html'], {
+    ...buildCommonVariables(site, pages.princip.title),
+    PRINCIP_MEDIA: pages.princip.mediaHtml,
+    PRINCIP_MEDIA_CLASS: pages.princip.mediaClass,
+    PRINCIP_TEXT: pages.princip.textHtml
+  }, 'princip.html');
 
   result['implantation.html'] = renderTemplate(templates['implantation.html'], {
     ...buildCommonVariables(site, pages.implantation.title),

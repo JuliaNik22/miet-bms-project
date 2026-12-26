@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Институт БМС — {{PAGE_TITLE}}</title>
+    <script>
+      try {
+        var savedTheme = localStorage.getItem('theme');
+        if (savedTheme === 'light' || savedTheme === 'dark') {
+          document.documentElement.dataset.theme = savedTheme;
+        }
+      } catch (e) {}
+    </script>
+    <link rel="icon" href="ui/logo.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+   <div class="layout">
+
+  <!-- Левая колонка -->
+  <aside class="left">
+    <div class="logo-card">
+      <div class="logo-icon"><img src="ui/logo.svg" alt=""></div>
+      <div class="logo-name">Институт БМС</div>
+    </div>
+
+    <nav class="nav-card">
+      <a href="index.html">Главная</a>
+      <a href="info.html">Информация</a>
+      <a href="constr.html">Конструкция</a>
+      <a href="princip.html" class="active">Принцип работы</a>
+      <a href="implantation.html">Имплантация</a>
+      <a href="expluat.html">Обслуживание</a>
+    </nav>
+  </aside>
+
+  <!-- Центральная колонка -->
+  <main class="content">
+    <div class="info_name">
+      <h1>{{PAGE_HEADING}}</h1>
+    </div>
+
+    <div class="princip_media{{PRINCIP_MEDIA_CLASS}}">
+{{PRINCIP_MEDIA}}
+      <svg class="princip_anim" viewBox="0 0 1000 560" role="img" aria-labelledby="prTitle prDesc" preserveAspectRatio="xMidYMid meet">
+        <title id="prTitle">Принцип работы нейромодулятора с биологической обратной связью</title>
+        <desc id="prDesc">Биосигналы организма поступают в нейромодулятор, который анализирует их и подаёт электрические импульсы к нервным волокнам. Ответ организма возвращается в нейромодулятор по каналу биологической обратной связи.</desc>
+        <defs>
+          <linearGradient id="prBg" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0" stop-color="#06182f"/>
+            <stop offset="1" stop-color="#0f3459"/>
+          </linearGradient>
+          <radialGradient id="prHalo" cx="50%" cy="46%" r="55%">
+            <stop offset="0" stop-color="#1e76ad" stop-opacity="0.5"/>
+            <stop offset="1" stop-color="#06182f" stop-opacity="0"/>
+          </radialGradient>
+          <linearGradient id="prNerve" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0" stop-color="#b6effa"/>
+            <stop offset="1" stop-color="#1a9fc0"/>
+          </linearGradient>
+          <linearGradient id="prBody" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stop-color="#11487a"/>
+            <stop offset="1" stop-color="#082746"/>
+          </linearGradient>
+          <linearGradient id="prDevice" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stop-color="#124d80"/>
+            <stop offset="1" stop-color="#082443"/>
+          </linearGradient>
+          <linearGradient id="prMyelin" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stop-color="#a8f0fc" stop-opacity="0.8"/>
+            <stop offset="0.5" stop-color="#4cc4e0" stop-opacity="0.55"/>
+            <stop offset="1" stop-color="#1c82ab" stop-opacity="0.45"/>
+          </linearGradient>
+          <radialGradient id="prPlaque" cx="50%" cy="50%" r="50%">
+            <stop offset="0" stop-color="#ffe0a8"/>
+            <stop offset="0.4" stop-color="#ff9b5e" stop-opacity="0.95"/>
+            <stop offset="1" stop-color="#ff6b4a" stop-opacity="0"/>
+          </radialGradient>
+          <filter id="prGlow" x="-80%" y="-80%" width="260%" height="260%">
+            <feGaussianBlur stdDeviation="8"/>
+          </filter>
+          <filter id="prSoft" x="-60%" y="-60%" width="220%" height="220%">
+            <feGaussianBlur stdDeviation="3"/>
+          </filter>
+          <pattern id="prDots" width="28" height="28" patternUnits="userSpaceOnUse">
+            <circle cx="2" cy="2" r="1.2" fill="#37c8e8" opacity="0.13"/>
+          </pattern>
+          <marker id="prArrOrange" viewBox="0 0 16 16" refX="11" refY="8" markerWidth="18" markerHeight="18" markerUnits="userSpaceOnUse" orient="auto">
+            <path d="M 1 1 L 15 8 L 1 15 Z" fill="#ffb37a"/>
+          </marker>
+          <clipPath id="prLeftClip">
+            <circle cx="160" cy="240" r="104"/>
+          </clipPath>
+          <clipPath id="prRightClip">
+            <circle cx="840" cy="240" r="104"/>
+          </clipPath>
+          <clipPath id="prScreenClip">
+            <rect x="488" y="188" width="86" height="52" rx="10"/>
+          </clipPath>
+        </defs>
+
+        <rect width="1000" height="560" fill="url(#prBg)"/>
+        <rect width="1000" height="560" fill="url(#prHalo)"/>
+        <rect width="1000" height="560" fill="url(#prDots)"/>
+
+        <g fill="none" stroke="#37c8e8" stroke-opacity="0.1">
+          <circle cx="500" cy="240" r="300"/>
+          <circle cx="500" cy="240" r="356"/>
+        </g>
+
+        <g text-anchor="middle">
+          <text x="160" y="78" font-size="28" font-weight="700" fill="#ffcf9c">Биосигналы организма</text>
+          <text class="pr-label-secondary" x="160" y="106" font-size="20" fill="#ffc999">считываются электродами</text>
+          <text x="500" y="78" font-size="28" font-weight="700" fill="#eaf8ff">Нейромодулятор</text>
+          <text class="pr-label-secondary" x="500" y="106" font-size="20" fill="#9edcf2">анализ и коррекция</text>
+          <text x="840" y="78" font-size="28" font-weight="700" fill="#9cecff">Стимуляция</text>
+          <text class="pr-label-secondary" x="840" y="106" font-size="20" fill="#8ed8f0">нервных волокон</text>
+        </g>
+
+        <circle cx="160" cy="240" r="112" fill="#071d36" stroke="#37c8e8" stroke-width="2.5"/>
+        <g clip-path="url(#prLeftClip)">
+          <ellipse cx="160" cy="246" rx="86" ry="86" fill="url(#prHalo)" opacity="0.85"/>
+          <circle cx="160" cy="184" r="23" fill="url(#prBody)" stroke="#8fe6f7" stroke-width="2.4"/>
+          <path d="M 112 322 C 114 276 132 256 160 256 C 188 256 206 276 208 322 Z" fill="url(#prBody)" stroke="#8fe6f7" stroke-width="2.4"/>
+          <path d="M 160 212 C 156 232 164 246 160 264 C 157 280 163 292 160 310" fill="none" stroke="#6fe0f7" stroke-width="12" opacity="0.3" stroke-linecap="round" filter="url(#prGlow)"/>
+          <path d="M 160 212 C 156 232 164 246 160 264 C 157 280 163 292 160 310" fill="none" stroke="#8fe6f7" stroke-width="3" stroke-linecap="round"/>
+          <path d="M 160 218 C 158 232 163 246 160 262 C 158 276 162 292 160 306" fill="none" stroke="#e6fbff" stroke-width="1.4" stroke-dasharray="4 7" stroke-linecap="round" opacity="0.75"/>
+          <circle class="pulse-ring" cx="160" cy="292" r="20" fill="none" stroke="#ffb37a" stroke-width="2" style="transform-origin:160px 292px"/>
+          <circle class="pulse-ring pulse-delay" cx="160" cy="292" r="20" fill="none" stroke="#ffb37a" stroke-width="2" style="transform-origin:160px 292px"/>
+          <path d="M 118 292 H 138 L 146 280 L 154 304 L 163 286 L 171 298 L 178 292 H 202" fill="none" stroke="#ffb37a" stroke-width="8" opacity="0.35" stroke-linecap="round" stroke-linejoin="round" filter="url(#prGlow)"/>
+          <path d="M 118 292 H 138 L 146 280 L 154 304 L 163 286 L 171 298 L 178 292 H 202" fill="none" stroke="#ffe0a8" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+          <circle class="pulse-core" cx="160" cy="292" r="7" fill="#ffe0a8" style="transform-origin:160px 292px" filter="url(#prSoft)"/>
+          <circle cx="118" cy="292" r="3" fill="#ffb37a"/>
+          <circle cx="202" cy="292" r="3" fill="#ffb37a"/>
+        </g>
+        <circle cx="160" cy="240" r="104" fill="none" stroke="#37c8e8" stroke-width="1" stroke-dasharray="2 8" opacity="0.45"/>
+
+        <path d="M 276 218 C 314 218 338 212 368 210" fill="none" stroke="#ff9b5e" stroke-width="12" opacity="0.2" stroke-linecap="round" filter="url(#prGlow)"/>
+        <path d="M 276 218 C 314 218 338 212 368 210" fill="none" stroke="#ffb37a" stroke-width="3" stroke-linecap="round" opacity="0.4" marker-end="url(#prArrOrange)"/>
+        <path class="flow-orange" d="M 276 218 C 314 218 338 212 368 210" fill="none" stroke="#ffe0c2" stroke-width="3.2" stroke-linecap="round"/>
+
+        <ellipse cx="500" cy="228" rx="150" ry="102" fill="#37c8e8" opacity="0.12" filter="url(#prGlow)"/>
+        <rect x="388" y="156" width="224" height="144" rx="62" fill="url(#prDevice)" stroke="#8fe6f7" stroke-width="3"/>
+        <path d="M 412 170 C 448 162 552 162 588 170" fill="none" stroke="#ffffff" stroke-width="2" stroke-linecap="round" opacity="0.16"/>
+        <rect x="380" y="213" width="14" height="28" rx="6" fill="#0d4a78" stroke="#4fd4ee" stroke-width="1.8"/>
+        <rect x="606" y="204" width="24" height="48" rx="10" fill="#0d4a78" stroke="#4fd4ee" stroke-width="1.8"/>
+        <rect x="406" y="174" width="188" height="108" rx="42" fill="#041a30" stroke="#37c8e8" stroke-width="1.8"/>
+
+        <g>
+          <ellipse cx="446" cy="228" rx="31" ry="24" fill="none" stroke="#37c8e8" stroke-width="1.4" stroke-dasharray="4 8" opacity="0.6"/>
+          <ellipse cx="446" cy="228" rx="24" ry="19" fill="none" stroke="#4fd4ee" stroke-width="2"/>
+          <ellipse cx="446" cy="228" rx="15" ry="12" fill="none" stroke="#8fe6f7" stroke-width="2"/>
+          <ellipse class="pulse-core" cx="446" cy="228" rx="6" ry="4.5" fill="#d9f7ff" style="transform-origin:446px 228px"/>
+          <path d="M 477 228 H 488" fill="none" stroke="#4fd4ee" stroke-width="2" opacity="0.6"/>
+        </g>
+
+        <rect x="488" y="188" width="86" height="52" rx="10" fill="#041a30" stroke="#4fd4ee" stroke-width="1.8"/>
+        <g clip-path="url(#prScreenClip)">
+          <rect class="scan" x="492" y="192" width="16" height="44" rx="8" fill="#6fe0f7" opacity="0.22"/>
+          <path d="M 496 214 H 512 L 518 200 L 525 228 L 532 206 L 538 218 L 544 214 H 566" fill="none" stroke="#6fe0f7" stroke-width="7" opacity="0.3" stroke-linecap="round" stroke-linejoin="round" filter="url(#prGlow)"/>
+          <path d="M 496 214 H 512 L 518 200 L 525 228 L 532 206 L 538 218 L 544 214 H 566" fill="none" stroke="#d9f7ff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+        </g>
+        <circle class="blink" cx="506" cy="258" r="4" fill="#4fd4ee"/>
+        <circle class="blink blink-2" cx="522" cy="258" r="4" fill="#4fd4ee"/>
+        <circle class="blink blink-3" cx="538" cy="258" r="4" fill="#ffb37a"/>
+
+        <path d="M 630 228 C 676 228 702 240 740 240" fill="none" stroke="#6fe0f7" stroke-width="12" opacity="0.24" stroke-linecap="round" filter="url(#prGlow)"/>
+        <path d="M 630 228 C 676 228 702 240 740 240" fill="none" stroke="#8fe6f7" stroke-width="4" stroke-linecap="round"/>
+        <path class="flow-cyan" d="M 630 228 C 676 228 702 240 740 240" fill="none" stroke="#e6fbff" stroke-width="2.4" stroke-linecap="round"/>
+
+        <circle cx="840" cy="240" r="112" fill="#071d36" stroke="#37c8e8" stroke-width="2.5"/>
+        <g clip-path="url(#prRightClip)">
+          <ellipse cx="840" cy="246" rx="86" ry="86" fill="url(#prHalo)" opacity="0.85"/>
+          <path d="M 728 240 H 754" fill="none" stroke="#8fe6f7" stroke-width="4" stroke-linecap="round"/>
+          <path d="M 728 240 H 952" fill="none" stroke="#6fe0f7" stroke-width="22" opacity="0.22" stroke-linecap="round" filter="url(#prGlow)"/>
+          <path d="M 728 240 H 952" fill="none" stroke="#1e86ad" stroke-width="14" stroke-linecap="round"/>
+          <path d="M 728 240 H 952" fill="none" stroke="#8fe6f7" stroke-width="6" stroke-linecap="round"/>
+          <g fill="url(#prMyelin)" stroke="#b6effa" stroke-width="1.6">
+            <rect x="792" y="218" width="42" height="44" rx="16"/>
+            <rect x="842" y="218" width="42" height="44" rx="16"/>
+            <rect x="892" y="218" width="42" height="44" rx="16"/>
+          </g>
+          <g fill="none" stroke="#d9f7ff" stroke-width="1.2" opacity="0.35" stroke-linecap="round">
+            <path d="M 800 224 H 826 M 850 224 H 876 M 900 224 H 926"/>
+          </g>
+          <path class="flow-white" d="M 788 240 H 946" fill="none" stroke="#ffffff" stroke-width="2.8" stroke-linecap="round"/>
+          <ellipse cx="762" cy="240" rx="34" ry="44" fill="url(#prPlaque)" opacity="0.4" filter="url(#prGlow)"/>
+          <rect x="746" y="208" width="32" height="64" rx="14" fill="#0b3358" stroke="#8fe6f7" stroke-width="2.4"/>
+          <rect x="754" y="219" width="16" height="6" rx="3" fill="#ffb37a"/>
+          <rect x="754" y="237" width="16" height="6" rx="3" fill="#ffb37a"/>
+          <rect x="754" y="255" width="16" height="6" rx="3" fill="#ffb37a"/>
+          <ellipse class="pulse-ring pulse-delay-2" cx="762" cy="240" rx="24" ry="40" fill="none" stroke="#ffb37a" stroke-width="2" style="transform-origin:762px 240px"/>
+          <path d="M 782 216 l 7 -5 l -2 7 l 8 -3 M 782 264 l 7 5 l -2 -7 l 8 3" fill="none" stroke="#ffb37a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" opacity="0.85"/>
+        </g>
+        <circle cx="840" cy="240" r="104" fill="none" stroke="#37c8e8" stroke-width="1" stroke-dasharray="2 8" opacity="0.45"/>
+
+        <path d="M 840 352 C 840 424 816 444 760 444 L 560 444 C 520 444 500 416 500 368 L 500 306" fill="none" stroke="#ff9b5e" stroke-width="12" opacity="0.2" stroke-linecap="round" filter="url(#prGlow)"/>
+        <path d="M 840 352 C 840 424 816 444 760 444 L 560 444 C 520 444 500 416 500 368 L 500 306" fill="none" stroke="#ffb37a" stroke-width="3" stroke-linecap="round" opacity="0.4" marker-end="url(#prArrOrange)"/>
+        <path class="flow-orange" d="M 840 352 C 840 424 816 444 760 444 L 560 444 C 520 444 500 416 500 368 L 500 306" fill="none" stroke="#ffe0c2" stroke-width="3.2" stroke-linecap="round"/>
+        <circle class="pulse-ring" cx="840" cy="352" r="14" fill="none" stroke="#ffb37a" stroke-width="2" style="transform-origin:840px 352px"/>
+        <circle class="pulse-core" cx="840" cy="352" r="5" fill="#ffe0a8" style="transform-origin:840px 352px"/>
+
+        <text x="500" y="522" text-anchor="middle" font-size="24" font-weight="700" fill="#ffcf9c">Биологическая обратная связь</text>
+      </svg>
+    </div>
+
+    <div class="princip_text">
+{{PRINCIP_TEXT}}
+    </div>
+  </main>
+
+  <!-- Правая колонка -->
+  <aside class="right right_info">
+    <button class="icon-btn" type="button" aria-label="Поиск">
+        <img src="ui/search_icon.png" alt="">
+    </button>
+    <button class="icon-btn" type="button" aria-label="Переключить тему" title="Переключить тему" data-theme-toggle>
+        <img src="ui/theme_icon.png" alt="">
+    </button>
+  </aside>
+
+</div>
+
+<!-- Робот-ассистент -->
+<div class="mascot" id="assistant" role="button" tabindex="0" aria-label="Робот-ассистент" data-phrases="{{ASSISTANT_PHRASES_ATTR}}">
+  <div class="mascot__bubble" id="assistantBubble" role="status" aria-live="polite" hidden></div>
+  <img class="mascot_img" src="ui/bot.png" alt="">
+</div>
+
+<script src="js/main.js" defer></script>
+</body>
+</html>

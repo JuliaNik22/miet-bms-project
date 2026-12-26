@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Институт БМС — Справочник по болезням</title>
+    <script>
+      try {
+        var savedTheme = localStorage.getItem('theme');
+        if (savedTheme === 'light' || savedTheme === 'dark') {
+          document.documentElement.dataset.theme = savedTheme;
+        }
+      } catch (e) {}
+    </script>
+    <link rel="icon" href="ui/logo.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+   <div class="layout">
+
+  <!-- Левая колонка -->
+  <aside class="left">
+    <div class="logo-card">
+      <div class="logo-icon"><img src="ui/logo.svg" alt=""></div>
+      <div class="logo-name">Институт БМС</div>
+    </div>
+
+    <nav class="nav-card">
+      <a href="index.html">Главная</a>
+      <a href="info.html" class="active">Информация</a>
+      <a href="constr.html">Конструкция</a>
+      <a href="implantation.html">Имплантация</a>
+      <a href="expluat.html">Эксплуатация</a>
+    </nav>
+  </aside>
+
+  <!-- Центральная колонка -->
+  <main class="content">
+    <div class="info_name">
+      <h1>Справочник по болезням</h1>
+    </div>
+    <ul class="info_list">
+      <li class="list_item">
+        <img class="item_img" src="img/img_holder.png" alt="Название болезни">
+        <div class="item_info">
+          <h2 class="item_head">Название <em>болезни</em></h2>
+          <p class="item_text">Подробная информация о болезни, блок с текстовой информацией. Подробная информация о болезни, блок с текстовой информацией.</p>
+        </div>
+      </li>
+      <li class="list_item">
+        <img class="item_img" src="img/img_holder.png" alt="Название болезни">
+        <div class="item_info">
+          <h2 class="item_head">Название <em>болезни</em></h2>
+          <p class="item_text">Подробная информация о болезни, блок с текстовой информацией. Подробная информация о болезни, блок с текстовой информацией.</p>
+        </div>
+      </li>
+      <li class="list_item">
+        <img class="item_img" src="img/img_holder.png" alt="Название болезни">
+        <div class="item_info">
+          <h2 class="item_head">Название <em>болезни</em></h2>
+          <p class="item_text">Подробная информация о болезни, блок с текстовой информацией. Подробная информация о болезни, блок с текстовой информацией.</p>
+        </div>
+      </li>
+    </ul>
+  </main>
+
+  <!-- Правая колонка -->
+  <aside class="right right_info">
+    <button class="icon-btn" type="button" aria-label="Поиск">
+        <img src="ui/search_icon.png" alt="">
+    </button>
+    <button class="icon-btn" type="button" aria-label="Переключить тему" title="Переключить тему" data-theme-toggle>
+        <img src="ui/theme_icon.png" alt="">
+    </button>
+  </aside>
+
+</div>
+
+<!-- Робот-ассистент -->
+<div class="mascot" id="assistant" role="button" tabindex="0" aria-label="Робот-ассистент" data-phrases="[&quot;Здравствуйте! Я помогу сориентироваться на сайте.&quot;,&quot;Загляните в раздел «Информация» — там собраны основные сведения.&quot;,&quot;На странице «Конструкция» модель можно рассмотреть со всех сторон и разобрать её.&quot;,&quot;Инструкция по эксплуатации находится в разделе «Эксплуатация».&quot;]">
+  <div class="mascot__bubble" id="assistantBubble" role="status" aria-live="polite" hidden></div>
+  <img class="mascot_img" src="ui/bot.png" alt="">
+</div>
+
+<script src="js/main.js" defer></script>
+</body>
+</html>

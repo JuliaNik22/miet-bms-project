@@ -13,3 +13,4 @@ Desktop.ini
 # Local logs / temp
 *.log
 tmp/
+node_modules/

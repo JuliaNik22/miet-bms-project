@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Институт БМС — {{PAGE_TITLE}}</title>
+    <script>
+      try {
+        var savedTheme = localStorage.getItem('theme');
+        if (savedTheme === 'light' || savedTheme === 'dark') {
+          document.documentElement.dataset.theme = savedTheme;
+        }
+      } catch (e) {}
+    </script>
+    <link rel="icon" href="ui/logo.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+   <div class="layout">
+
+  <!-- Левая колонка -->
+  <aside class="left">
+    <div class="logo-card">
+      <div class="logo-icon"><img src="ui/logo.svg" alt=""></div>
+      <div class="logo-name">Институт БМС</div>
+    </div>
+
+    <nav class="nav-card">
+      <a href="index.html">Главная</a>
+      <a href="info.html">Информация</a>
+      <a href="constr.html" class="active">Конструкция</a>
+      <a href="implantation.html">Имплантация</a>
+      <a href="expluat.html">Эксплуатация</a>
+    </nav>
+  </aside>
+
+  <!-- Центральная колонка -->
+  <main class="content">
+    <div class="info_name">
+      <h1>{{PAGE_HEADING}}</h1>
+    </div>
+    <div class="model_section model_section--3d" id="modelSection" data-model="{{MODEL_SRC}}" data-model-label="{{PAGE_TITLE_ATTR}}">
+      <div class="model" id="modelContainer"></div>
+      <div class="model_status" id="modelStatus" role="status">Загрузка 3D-модели…</div>
+      <div class="buttons">
+        <button class="model_button model_button__in" type="button" data-model-action="assemble" disabled>Собрать</button>
+        <button class="model_button model_button__out" type="button" data-model-action="explode" disabled>Разобрать</button>
+      </div>
+    </div>
+  </main>
+
+  <!-- Правая колонка -->
+  <aside class="right right_info">
+    <button class="icon-btn" type="button" aria-label="Поиск">
+        <img src="ui/search_icon.png" alt="">
+    </button>
+    <button class="icon-btn" type="button" aria-label="Переключить тему" title="Переключить тему" data-theme-toggle>
+        <img src="ui/theme_icon.png" alt="">
+    </button>
+  </aside>
+
+</div>
+
+<!-- Робот-ассистент -->
+<div class="mascot" id="assistant" role="button" tabindex="0" aria-label="Робот-ассистент" data-phrases="{{ASSISTANT_PHRASES_ATTR}}">
+  <div class="mascot__bubble" id="assistantBubble" role="status" aria-live="polite" hidden></div>
+  <img class="mascot_img" src="ui/bot.png" alt="">
+</div>
+
+<script type="importmap">
+{
+  "imports": {
+    "three": "./vendor/three/build/three.module.min.js",
+    "three/addons/": "./vendor/three/addons/"
+  }
+}
+</script>
+<script src="js/main.js" defer></script>
+<script type="module" src="js/model-viewer.js"></script>
+</body>
+</html>

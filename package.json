@@ -1,0 +1,10 @@
+{
+  "name": "neurointerface-web-app-template",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Шаблон статического сайта об имплантируемом нейромодуляторе с 3D-моделью (three.js)",
+  "scripts": {
+    "build": "node build.js",
+    "serve": "node serve.js"
+  }
+}

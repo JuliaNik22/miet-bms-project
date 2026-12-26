@@ -1,0 +1,169 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="420" viewBox="0 0 800 420" role="img" aria-label="ХВДП: иммунные клетки разрушают миелиновую оболочку периферического нерва">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#06182f"/>
+      <stop offset="1" stop-color="#0f3459"/>
+    </linearGradient>
+    <radialGradient id="halo" cx="50%" cy="52%" r="58%">
+      <stop offset="0" stop-color="#1e76ad" stop-opacity="0.5"/>
+      <stop offset="1" stop-color="#06182f" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="inflame" cx="50%" cy="50%" r="50%">
+      <stop offset="0" stop-color="#ff7a4a" stop-opacity="0.42"/>
+      <stop offset="0.55" stop-color="#ff7a4a" stop-opacity="0.16"/>
+      <stop offset="1" stop-color="#ff7a4a" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="plaque" cx="50%" cy="50%" r="50%">
+      <stop offset="0" stop-color="#ffe0a8"/>
+      <stop offset="0.4" stop-color="#ff9b5e" stop-opacity="0.95"/>
+      <stop offset="1" stop-color="#ff6b4a" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="nerve" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#1a9fc0"/>
+      <stop offset="0.5" stop-color="#b6effa"/>
+      <stop offset="1" stop-color="#1a9fc0"/>
+    </linearGradient>
+    <linearGradient id="myelin" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#a8f0fc" stop-opacity="0.8"/>
+      <stop offset="0.5" stop-color="#4cc4e0" stop-opacity="0.55"/>
+      <stop offset="1" stop-color="#1c82ab" stop-opacity="0.45"/>
+    </linearGradient>
+    <linearGradient id="cell" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#b9adff" stop-opacity="0.95"/>
+      <stop offset="1" stop-color="#6552d9" stop-opacity="0.85"/>
+    </linearGradient>
+    <filter id="glow" x="-80%" y="-80%" width="260%" height="260%">
+      <feGaussianBlur stdDeviation="8"/>
+    </filter>
+    <filter id="soft" x="-60%" y="-60%" width="220%" height="220%">
+      <feGaussianBlur stdDeviation="2.5"/>
+    </filter>
+    <pattern id="dots" width="28" height="28" patternUnits="userSpaceOnUse">
+      <circle cx="2" cy="2" r="1.2" fill="#37c8e8" opacity="0.13"/>
+    </pattern>
+    <g id="ab">
+      <path d="M 0 0 V -10 M 0 -4 L -6 -11 M 0 -4 L 6 -11" fill="none" stroke="#ffb37a" stroke-width="2.2" stroke-linecap="round"/>
+    </g>
+    <g id="lymph">
+      <circle r="11" fill="#8db9f5" stroke="#d6ebff" stroke-width="1.2" opacity="0.95"/>
+      <circle r="5" fill="#2d5aa8" opacity="0.9"/>
+      <circle cx="-3.5" cy="-3.5" r="2" fill="#ffffff" opacity="0.55"/>
+    </g>
+  </defs>
+
+  <rect width="800" height="420" fill="url(#bg)"/>
+  <rect width="800" height="420" fill="url(#halo)"/>
+  <rect width="800" height="420" fill="url(#dots)"/>
+
+  <g fill="none" stroke="#37c8e8" stroke-opacity="0.1">
+    <circle cx="400" cy="220" r="172"/>
+    <circle cx="400" cy="220" r="236"/>
+  </g>
+
+  <g opacity="0.28">
+    <use href="#ab" transform="translate(112 76) rotate(24) scale(1.5)"/>
+    <use href="#ab" transform="translate(92 342) rotate(-34) scale(1.3)"/>
+    <use href="#ab" transform="translate(704 82) rotate(-22) scale(1.4)"/>
+    <use href="#ab" transform="translate(724 344) rotate(30) scale(1.5)"/>
+    <use href="#ab" transform="translate(648 58) rotate(12) scale(1.1)"/>
+  </g>
+
+  <ellipse cx="332" cy="220" rx="82" ry="82" fill="url(#inflame)"/>
+  <ellipse cx="558" cy="220" rx="82" ry="82" fill="url(#inflame)"/>
+
+  <path d="M 36 220 H 764" fill="none" stroke="#6fe0f7" stroke-width="26" opacity="0.2" filter="url(#glow)"/>
+  <path d="M 36 220 H 764" fill="none" stroke="#3bb4d6" stroke-width="10" opacity="0.9"/>
+  <path d="M 36 220 H 764" fill="none" stroke="url(#nerve)" stroke-width="4" stroke-linecap="round"/>
+
+  <g fill="url(#myelin)" stroke="#8fe6f7" stroke-width="1.6">
+    <rect x="54" y="192" width="100" height="56" rx="22"/>
+    <rect x="170" y="192" width="100" height="56" rx="22"/>
+    <rect x="398" y="192" width="96" height="56" rx="22"/>
+    <rect x="622" y="192" width="96" height="56" rx="22"/>
+  </g>
+  <g fill="none" stroke="#d9f7ff" stroke-width="1.4" opacity="0.35" stroke-linecap="round">
+    <path d="M 72 198 H 136 M 188 198 H 252 M 414 198 H 478 M 638 198 H 702"/>
+    <path d="M 80 200 C 76 208 76 232 80 240 M 104 199 C 100 208 100 232 104 241 M 128 199 C 124 208 124 232 128 241"/>
+    <path d="M 196 200 C 192 208 192 232 196 240 M 220 199 C 216 208 216 232 220 241 M 244 199 C 240 208 240 232 244 241"/>
+    <path d="M 422 200 C 418 208 418 232 422 240 M 446 199 C 442 208 442 232 446 241 M 470 199 C 466 208 466 232 470 241"/>
+    <path d="M 646 200 C 642 208 642 232 646 240 M 670 199 C 666 208 666 232 670 241 M 694 199 C 690 208 690 232 694 241"/>
+  </g>
+
+  <g fill="url(#myelin)" stroke="#ffb37a" stroke-width="1.8">
+    <path d="M 310 192 L 302 192 C 288 192 280 205 280 220 C 280 235 288 248 302 248 L 310 248 C 300 240 296 230 296 220 C 296 210 300 200 310 192 Z"/>
+    <path d="M 358 192 L 364 192 C 378 192 386 205 386 220 C 386 235 378 248 364 248 L 358 248 C 368 240 372 230 372 220 C 372 210 368 200 358 192 Z"/>
+    <path d="M 534 192 L 526 192 C 512 192 504 205 504 220 C 504 235 512 248 526 248 L 534 248 C 524 240 520 230 520 220 C 520 210 524 200 534 192 Z"/>
+    <path d="M 582 192 L 588 192 C 602 192 610 205 610 220 C 610 235 602 248 588 248 L 582 248 C 592 240 596 230 596 220 C 596 210 592 200 582 192 Z"/>
+  </g>
+
+  <ellipse cx="334" cy="220" rx="34" ry="21" fill="url(#plaque)" filter="url(#glow)" opacity="0.9"/>
+  <ellipse cx="557" cy="220" rx="34" ry="21" fill="url(#plaque)" filter="url(#glow)" opacity="0.9"/>
+  <ellipse cx="334" cy="220" rx="24" ry="12" fill="none" stroke="#ffb37a" stroke-width="1.5" stroke-dasharray="4 5" opacity="0.9"/>
+  <ellipse cx="557" cy="220" rx="24" ry="12" fill="none" stroke="#ffb37a" stroke-width="1.5" stroke-dasharray="4 5" opacity="0.9"/>
+
+  <g fill="none" stroke="#ffffff" stroke-linecap="round">
+    <path d="M 68 220 H 292" stroke-width="2.6" stroke-dasharray="8 12" opacity="0.9"/>
+    <path d="M 372 220 H 376 M 398 220 H 468" stroke-width="2.4" stroke-dasharray="6 12" opacity="0.4"/>
+    <path d="M 518 220 H 536" stroke-width="2.4" stroke-dasharray="3 10" opacity="0.35"/>
+  </g>
+
+  <g>
+    <g transform="translate(262 218)">
+      <path d="M -16 0 C -16 -13 -5 -19 8 -17 C 20 -15 24 -6 22 5 C 20 15 9 20 -3 18 C -12 16 -16 9 -16 0 Z" fill="url(#cell)" stroke="#dcd5ff" stroke-width="1.3"/>
+      <path d="M -13 -5 C -22 -11 -30 -10 -34 -5 M 18 -7 C 26 -13 34 -12 39 -7 M 12 14 C 20 21 28 20 33 15" fill="none" stroke="#b9adff" stroke-width="3" stroke-linecap="round" opacity="0.8"/>
+      <ellipse cx="2" cy="2" rx="8" ry="6.5" fill="#3b2d91" opacity="0.85"/>
+      <circle cx="-5" cy="-7" r="2.4" fill="#ffffff" opacity="0.5"/>
+    </g>
+    <g transform="translate(398 222)">
+      <path d="M -16 0 C -16 -13 -5 -19 8 -17 C 20 -15 24 -6 22 5 C 20 15 9 20 -3 18 C -12 16 -16 9 -16 0 Z" fill="url(#cell)" stroke="#dcd5ff" stroke-width="1.3"/>
+      <path d="M 13 -6 C 21 -12 29 -11 34 -6 M 15 12 C 23 19 31 18 36 13" fill="none" stroke="#b9adff" stroke-width="3" stroke-linecap="round" opacity="0.8"/>
+      <ellipse cx="2" cy="2" rx="8" ry="6.5" fill="#3b2d91" opacity="0.85"/>
+      <circle cx="-5" cy="-7" r="2.4" fill="#ffffff" opacity="0.5"/>
+    </g>
+    <g transform="translate(490 216)">
+      <path d="M -16 0 C -16 -13 -5 -19 8 -17 C 20 -15 24 -6 22 5 C 20 15 9 20 -3 18 C -12 16 -16 9 -16 0 Z" fill="url(#cell)" stroke="#dcd5ff" stroke-width="1.3"/>
+      <path d="M -13 -5 C -22 -11 -30 -10 -34 -5 M 18 -7 C 26 -13 34 -12 39 -7" fill="none" stroke="#b9adff" stroke-width="3" stroke-linecap="round" opacity="0.8"/>
+      <ellipse cx="2" cy="2" rx="8" ry="6.5" fill="#3b2d91" opacity="0.85"/>
+      <circle cx="-5" cy="-7" r="2.4" fill="#ffffff" opacity="0.5"/>
+    </g>
+    <g transform="translate(620 224)">
+      <path d="M -16 0 C -16 -13 -5 -19 8 -17 C 20 -15 24 -6 22 5 C 20 15 9 20 -3 18 C -12 16 -16 9 -16 0 Z" fill="url(#cell)" stroke="#dcd5ff" stroke-width="1.3"/>
+      <path d="M -13 -5 C -22 -11 -30 -10 -34 -5 M 18 -7 C 26 -13 34 -12 39 -7 M 12 14 C 20 21 28 20 33 15" fill="none" stroke="#b9adff" stroke-width="3" stroke-linecap="round" opacity="0.8"/>
+      <ellipse cx="2" cy="2" rx="8" ry="6.5" fill="#3b2d91" opacity="0.85"/>
+      <circle cx="-5" cy="-7" r="2.4" fill="#ffffff" opacity="0.5"/>
+    </g>
+
+    <use href="#lymph" transform="translate(318 164) scale(1.1)"/>
+    <use href="#lymph" transform="translate(352 174) scale(0.9)"/>
+    <use href="#lymph" transform="translate(306 278) scale(1)"/>
+    <use href="#lymph" transform="translate(350 270) scale(1.12)"/>
+    <use href="#lymph" transform="translate(334 132) scale(0.8)"/>
+    <use href="#lymph" transform="translate(330 318) scale(0.75)"/>
+    <use href="#lymph" transform="translate(544 162) scale(1.1)"/>
+    <use href="#lymph" transform="translate(580 175) scale(0.92)"/>
+    <use href="#lymph" transform="translate(530 278) scale(1)"/>
+    <use href="#lymph" transform="translate(578 272) scale(1.12)"/>
+    <use href="#lymph" transform="translate(558 132) scale(0.8)"/>
+    <use href="#lymph" transform="translate(558 318) scale(0.78)"/>
+  </g>
+
+  <g>
+    <use href="#ab" transform="translate(310 198) rotate(24)"/>
+    <use href="#ab" transform="translate(304 244) rotate(156)"/>
+    <use href="#ab" transform="translate(360 200) rotate(-26)"/>
+    <use href="#ab" transform="translate(366 242) rotate(-152)"/>
+    <use href="#ab" transform="translate(534 198) rotate(22)"/>
+    <use href="#ab" transform="translate(528 244) rotate(154)"/>
+    <use href="#ab" transform="translate(586 200) rotate(-24)"/>
+    <use href="#ab" transform="translate(592 242) rotate(-150)"/>
+  </g>
+
+  <g fill="#37c8e8" opacity="0.55">
+    <circle cx="150" cy="94" r="2.4"/>
+    <circle cx="662" cy="118" r="2"/>
+    <circle cx="682" cy="332" r="2.4"/>
+    <circle cx="84" cy="300" r="2"/>
+    <circle cx="444" cy="92" r="1.8"/>
+    <circle cx="394" cy="352" r="1.8"/>
+  </g>
+</svg>

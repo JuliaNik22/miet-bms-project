@@ -15,7 +15,7 @@
     <link rel="icon" href="ui/logo.svg" type="image/svg+xml">
     <link rel="stylesheet" href="style.css">
 </head>
-<body>
+<body class="page_constr">
    <div class="layout">
 
   <!-- Левая колонка -->
@@ -48,6 +48,28 @@
     <div class="model_section model_section--3d" id="modelSection" data-model="models/neuromodulator.glb" data-model-label="Имплантируемый нейромодулятор с обратной связью">
       <div class="model" id="modelContainer"></div>
       <div class="model_status" id="modelStatus" role="status">Загрузка 3D-модели…</div>
+      <button class="model_reset" type="button" data-model-action="reset" aria-label="Сбросить вид" title="Сбросить вид" disabled>
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M6 6l12 12M18 6L6 18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/>
+        </svg>
+      </button>
+      <div class="model_zoom" role="group" aria-label="Масштаб модели">
+        <button class="model_zoom_btn" type="button" data-model-action="zoom-in" aria-label="Приблизить" title="Приблизить" disabled>
+          <svg viewBox="0 0 32 32" aria-hidden="true">
+            <circle cx="14" cy="14" r="9" fill="none" stroke="currentColor" stroke-width="2.2"/>
+            <path d="M14 10v8M10 14h8" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/>
+            <path d="M21 21l6 6" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/>
+          </svg>
+        </button>
+        <span class="model_zoom_sep" aria-hidden="true"></span>
+        <button class="model_zoom_btn" type="button" data-model-action="zoom-out" aria-label="Отдалить" title="Отдалить" disabled>
+          <svg viewBox="0 0 32 32" aria-hidden="true">
+            <circle cx="14" cy="14" r="9" fill="none" stroke="currentColor" stroke-width="2.2"/>
+            <path d="M10 14h8" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/>
+            <path d="M21 21l6 6" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/>
+          </svg>
+        </button>
+      </div>
       <div class="buttons">
         <button class="model_button model_button__in" type="button" data-model-action="assemble" disabled>Собрать</button>
         <button class="model_button model_button__out" type="button" data-model-action="explode" disabled>Разобрать</button>

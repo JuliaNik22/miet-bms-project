@@ -7,6 +7,9 @@ const container = document.getElementById('modelContainer');
 const statusEl = document.getElementById('modelStatus');
 const assembleButton = document.querySelector('[data-model-action="assemble"]');
 const explodeButton = document.querySelector('[data-model-action="explode"]');
+const resetButton = document.querySelector('[data-model-action="reset"]');
+const zoomInButton = document.querySelector('[data-model-action="zoom-in"]');
+const zoomOutButton = document.querySelector('[data-model-action="zoom-out"]');
 
 if (section && container) {
   initModelViewer();
@@ -119,6 +122,37 @@ function initModelViewer() {
     controls.minDistance = assembledDistance * 0.25;
     controls.maxDistance = explodedDistance * 2.5;
     controls.update();
+  };
+
+  const zoomBy = (factor) => {
+    if (!isReady || !fitState || animation) return;
+    const offset = camera.position.clone().sub(controls.target);
+    const distance = offset.length();
+    if (distance < EPSILON) return;
+    const nextDistance = THREE.MathUtils.clamp(
+      distance * factor,
+      controls.minDistance,
+      controls.maxDistance
+    );
+    if (Math.abs(nextDistance - distance) < EPSILON) return;
+    userMovedCamera = true;
+    offset.setLength(nextDistance);
+    camera.position.copy(controls.target).add(offset);
+    controls.update();
+  };
+
+  const resetView = () => {
+    if (!isReady || !fitState) return;
+    animation = null;
+    controls.enabled = true;
+    targetExploded = false;
+    if (parts.length >= 2) {
+      parts.forEach((part) => {
+        part.object.position.copy(part.assembled);
+      });
+    }
+    userMovedCamera = false;
+    applyFit();
   };
 
   const hasMesh = (object) => {
@@ -263,6 +297,15 @@ function initModelViewer() {
   if (explodeButton) {
     explodeButton.addEventListener('click', () => setExploded(true));
   }
+  if (resetButton) {
+    resetButton.addEventListener('click', resetView);
+  }
+  if (zoomInButton) {
+    zoomInButton.addEventListener('click', () => zoomBy(0.8));
+  }
+  if (zoomOutButton) {
+    zoomOutButton.addEventListener('click', () => zoomBy(1.25));
+  }
 
   const renderFrame = (now) => {
     rafId = requestAnimationFrame(renderFrame);
@@ -347,6 +390,10 @@ function initModelViewer() {
       startRendering();
 
       isReady = true;
+
+      if (resetButton) resetButton.disabled = false;
+      if (zoomInButton) zoomInButton.disabled = false;
+      if (zoomOutButton) zoomOutButton.disabled = false;
 
       if (parts.length < 2) {
         setStatus('Для разборки модель должна состоять из нескольких частей.');
